@@ -4,6 +4,138 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe Fitter Pro V3.0</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #10151c;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+main {
+  max-width: 500px;
+  margin: auto;
+}
+h1 { color: #4ade80; }
+section {
+  background: #1c2532;
+  padding: 20px;
+  border-radius: 12px;
+}
+label {
+  display: block;
+  margin-top: 20px;
+}
+select, input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  background: #10151c;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#result {
+  color: #4ade80;
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+small { color: #aab5c5; }
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>PIPE FITTER PRO</h1>
+<p>V3.0 | Simple Manifold Edition</p>
+
+<section>
+
+<label>First Fitting</label>
+<select id="first" onchange="calculate()">
+<option value="0">4" Equal Tee</option>
+<option value="1">4x4x2 Reducing Tee - Run</option>
+<option value="2">4x4x2 Reducing Tee - Branch</option>
+</select>
+
+<label>Second Fitting</label>
+<select id="second" onchange="calculate()">
+<option value="0">4" Equal Tee</option>
+<option value="1">4x4x2 Reducing Tee - Run</option>
+<option value="2">4x4x2 Reducing Tee - Branch</option>
+</select>
+
+<label>Center-to-Center Distance (Inches)</label>
+<input id="distance" type="number"
+min="0" step="any" value="36"
+oninput="calculate()">
+
+<div id="result"></div>
+<p id="details"></p>
+
+<small>
+SOLIDWORKS modeling reference.
+Assumes full socket insertion.
+Verify fitting dimensions before fabrication.
+</small>
+
+</section>
+</main>
+
+<script>
+
+const fittings = [
+  {size: 4, takeout: 2.4375},
+  {size: 4, takeout: 1.40625},
+  {size: 2, takeout: 2.53125}
+];
+
+function calculate() {
+
+  const a = fittings[document.getElementById("first").value];
+  const b = fittings[document.getElementById("second").value];
+  const input = document.getElementById("distance");
+  const distance = Number(input.value);
+  const result = document.getElementById("result");
+  const details = document.getElementById("details");
+
+  details.textContent = "";
+
+  if (a.size !== b.size) {
+    result.textContent = "Pipe sizes do not match";
+    return;
+  }
+
+  const cut = distance - a.takeout - b.takeout;
+
+  if (input.value.trim() === "" ||
+      !Number.isFinite(cut) || cut <= 0) {
+    result.textContent = "Invalid distance";
+    return;
+  }
+
+  result.textContent = cut.toFixed(5) + " in";
+
+  details.textContent =
+    a.size + " inch PVC | SolidWorks Extrusion Length";
+}
+
+calculate();
+
+</script>
+</body>
+</html>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pipe Fitter Pro V2.1</title>
 
