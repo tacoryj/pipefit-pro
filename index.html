@@ -1,78 +1,86 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pipe Fitter Pro</title>
+<meta name="theme-color" content="#10151c">
+<title>Pipe Fitter Pro V2.0</title>
 
 <style>
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
 body {
-  font-family: Arial, sans-serif;
-  background: #10151c;
-  color: white;
-  margin: 0;
-  padding: 18px;
+  font-family:Arial,sans-serif;
+  background:#10151c;
+  color:white;
+  margin:0;
+  padding:18px;
 }
-main {
-  max-width: 600px;
-  margin: auto;
-}
-h1 {
-  color: #38bdf8;
-  margin-bottom: 5px;
-}
-h2 { font-size: 20px; }
-.subtitle { color: #aab5c5; }
+main {max-width:650px;margin:auto}
+h1 {color:#38bdf8;margin-bottom:5px}
+h2 {font-size:20px}
+.subtitle {color:#aab5c5}
 section {
-  background: #1c2532;
-  padding: 20px;
-  border-radius: 12px;
-  margin: 20px 0;
+  background:#1c2532;
+  padding:20px;
+  border-radius:12px;
+  margin:20px 0;
 }
-label {
-  display: block;
-  margin-top: 14px;
-}
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #475569;
-  border-radius: 7px;
-  background: #10151c;
-  color: white;
-  font-size: 16px;
+label {display:block;margin-top:14px}
+input,select {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #475569;
+  border-radius:7px;
+  background:#10151c;
+  color:white;
+  font-size:16px;
 }
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 18px;
-  background: #38bdf8;
-  color: #10151c;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  border-radius: 8px;
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  background:#38bdf8;
+  color:#10151c;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.copy {
+  background:#334155;
+  color:white;
 }
 .result {
-  color: #4ade80;
-  font-size: 20px;
-  font-weight: bold;
-  margin-top: 18px;
-  line-height: 1.6;
+  color:#4ade80;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:18px;
+  line-height:1.7;
+  white-space:pre-line;
 }
 small {
-  color: #aab5c5;
-  line-height: 1.5;
+  display:block;
+  color:#aab5c5;
+  line-height:1.5;
+  margin-top:12px;
 }
 footer {
-  text-align: center;
-  color: #94a3b8;
-  padding: 20px;
+  text-align:center;
+  color:#94a3b8;
+  padding:20px;
 }
+nav {
+  display:flex;
+  gap:10px;
+}
+nav button {flex:1}
+.active {background:#4ade80}
+[hidden] {display:none!important}
 </style>
 </head>
 
@@ -81,8 +89,17 @@ footer {
 
 <h1>PIPE FITTER PRO</h1>
 <p class="subtitle">
-  Pipe Fabrication & 3D Piping Calculator
+Version 2.0 | Fabrication & 3D Piping
 </p>
+
+<nav>
+<button id="fieldBtn" class="active"
+onclick="mode('field')">FIELD MODE</button>
+<button id="cadBtn"
+onclick="mode('cad')">SOLIDWORKS MODE</button>
+</nav>
+
+<div id="field">
 
 <section>
 <h2>Center-to-Center Cut Length</h2>
@@ -109,29 +126,23 @@ Calculate Cut Length
 
 <div class="result" id="cutResult"></div>
 
+<button class="copy"
+onclick="copyResult('cutResult')">
+Copy Results
+</button>
+
 <small>
-Use center-to-pipe-end takeoffs.
-Account for socket insertion or thread
-engagement where applicable.
+Use effective center-to-pipe-end takeoffs.
+Account for socket insertion or thread engagement.
+Do not subtract weld gaps twice.
 </small>
 </section>
 
 <section>
 <h2>Elbow Takeoff Calculator</h2>
 
-<label>Nominal pipe size (in)</label>
-<select id="elbowSize">
-<option value="1">1"</option>
-<option value="1.5">1-1/2"</option>
-<option value="2" selected>2"</option>
-<option value="2.5">2-1/2"</option>
-<option value="3">3"</option>
-<option value="4">4"</option>
-<option value="6">6"</option>
-<option value="8">8"</option>
-<option value="10">10"</option>
-<option value="12">12"</option>
-</select>
+<label>Nominal pipe size</label>
+<select id="elbowSize" class="sizes"></select>
 
 <label>Elbow type</label>
 <select id="elbowType">
@@ -147,9 +158,9 @@ Calculate Takeoff
 <div class="result" id="elbowResult"></div>
 
 <small>
-Theoretical elbow geometry only.
-Verify actual fitting dimensions using
-manufacturer tables before fabrication.
+Theoretical geometry only.
+Verify actual fitting dimensions before fabrication.
+Not a PVC socket fitting catalog.
 </small>
 </section>
 
@@ -180,8 +191,8 @@ Calculate Offset
 
 <small>
 Travel is center-to-center.
-Subtract effective fitting takeoffs
-and applicable weld gaps for cut length.
+Subtract effective takeoffs and applicable gaps
+to determine actual pipe cut length.
 </small>
 </section>
 
@@ -189,20 +200,7 @@ and applicable weld gaps for cut length.
 <h2>Schedule 40 Steel Pipe Reference</h2>
 
 <label>Nominal pipe size</label>
-<select id="pipeSize">
-<option value="1">1"</option>
-<option value="1.25">1-1/4"</option>
-<option value="1.5">1-1/2"</option>
-<option value="2" selected>2"</option>
-<option value="2.5">2-1/2"</option>
-<option value="3">3"</option>
-<option value="4">4"</option>
-<option value="5">5"</option>
-<option value="6">6"</option>
-<option value="8">8"</option>
-<option value="10">10"</option>
-<option value="12">12"</option>
-</select>
+<select id="pipeSize" class="sizes"></select>
 
 <button onclick="pipeDimensions()">
 Show Pipe Dimensions
@@ -210,145 +208,1266 @@ Show Pipe Dimensions
 
 <div class="result" id="pipeResult"></div>
 
+<button class="copy"
+onclick="copyResult('pipeResult')">
+Copy Dimensions
+</button>
+</section>
+
+</div>
+
+<div id="cad" hidden>
+
+<section>
+<h2>Pipe Modeling Dimensions</h2>
+
+<label>Pipe material</label>
+<select id="material">
+<option value="steel">Schedule 40 Steel</option>
+<option value="pvc">Schedule 40 PVC</option>
+</select>
+
+<label>Nominal pipe size</label>
+<select id="cadSize" class="sizes"></select>
+
+<label>Pipe extrusion length (in)</label>
+<input id="cadLength" type="number"
+min="0" step="any" value="12">
+
+<button onclick="cadPipe()">
+Generate SOLIDWORKS Dimensions
+</button>
+
+<div class="result" id="cadResult"></div>
+
+<button class="copy"
+onclick="copyResult('cadResult')">
+Copy SOLIDWORKS Dimensions
+</button>
+
 <small>
-Nominal Schedule 40 steel dimensions.
-Actual manufactured dimensions may vary.
+SOLIDWORKS: Set units to IPS.
+Sketch two concentric circles using OD and ID.
+Use Extruded Boss/Base with the calculated length.
+PVC dimensions use nominal OD and minimum wall;
+actual bore may vary.
 </small>
 </section>
 
-<footer>PIPE FITTER PRO | Version 1.0</footer>
+<section>
+<h2>Elbow Sweep Modeling</h2>
+
+<label>Material</label>
+<select id="sweepMaterial">
+<option value="steel">Schedule 40 Steel</option>
+<option value="pvc">Schedule 40 PVC</option>
+</select>
+
+<label>Nominal pipe size</label>
+<select id="sweepSize" class="sizes"></select>
+
+<label>Elbow angle</label>
+<select id="sweepAngle">
+<option value="90">90°</option>
+<option value="45">45°</option>
+<option value="22.5">22.5°</option>
+<option value="180">180°</option>
+</select>
+
+<label>Centerline bend radius type</label>
+<select id="radiusType">
+<option value="1.5">Long Radius (1.5 × NPS)</option>
+<option value="1">Short Radius (1 × NPS)</option>
+<option value="custom">Custom Radius</option>
+</select>
+
+<label>Custom centerline radius (in)</label>
+<input id="customRadius" type="number"
+min="0" step="any" placeholder="Optional">
+
+<button onclick="sweepCalc()">
+Generate Sweep Dimensions
+</button>
+
+<div class="result" id="sweepResult"></div>
+
+<button class="copy"
+onclick="copyResult('sweepResult')">
+Copy Sweep Dimensions
+</button>
+
+<small>
+Use the calculated centerline radius for your
+sweep path. Sketch the profile perpendicular
+to the start of the arc.
+These are simplified swept-pipe models,
+not certified commercial fitting models.
+</small>
+</section>
+
+<section>
+<h2>Socket Fitting Takeoff Calculator</h2>
+
+<label>Fitting type</label>
+<select id="socketType">
+<option>90° Elbow</option>
+<option>45° Elbow</option>
+<option>Tee - Run</option>
+<option>Tee - Branch</option>
+</select>
+
+<label>Center-to-socket-face distance (in)</label>
+<input id="socketFace" type="number"
+min="0" step="any" placeholder="3">
+
+<label>Actual pipe insertion depth (in)</label>
+<input id="socketDepth" type="number"
+min="0" step="any" placeholder="1">
+
+<button onclick="socketCalc()">
+Calculate Effective Takeoff
+</button>
+
+<div class="result" id="socketResult"></div>
+
+<button class="copy"
+onclick="copyResult('socketResult')">
+Copy Takeoff
+</button>
+
+<small>
+Enter measured or manufacturer-specified
+dimensions for the exact fitting.
+Effective takeoff equals center-to-face
+minus insertion depth.
+</small>
+</section>
+
+<section>
+<h2>Tee & Branch Cut Length</h2>
+
+<label>Center-to-center distance (in)</label>
+<input id="teeCC" type="number"
+min="0" step="any" placeholder="18">
+
+<label>Tee effective run or branch takeoff (in)</label>
+<input id="teeTakeoff" type="number"
+min="0" step="any" placeholder="2.5">
+
+<label>Opposite fitting effective takeoff (in)</label>
+<input id="teeEnd" type="number"
+min="0" step="any" placeholder="2.5">
+
+<label>Total additional gap (in)</label>
+<input id="teeGap" type="number"
+min="0" step="any" value="0">
+
+<button onclick="teeCalc()">
+Calculate Pipe Extrusion Length
+</button>
+
+<div class="result" id="teeResult"></div>
+
+<button class="copy"
+onclick="copyResult('teeResult')">
+Copy Extrusion Length
+</button>
+</section>
+
+<section>
+<h2>Unit Converter</h2>
+
+<label>Measurement</label>
+<input id="convertValue" type="number"
+step="any" min="0" placeholder="12">
+
+<label>Conversion</label>
+<select id="convertType">
+<option value="in">Inches to Millimeters</option>
+<option value="mm">Millimeters to Inches</option>
+</select>
+
+<button onclick="convertUnits()">
+Convert Measurement
+</button>
+
+<div class="result" id="convertResult"></div>
+
+<button class="copy"
+onclick="copyResult('convertResult')">
+Copy Measurement
+</button>
+</section>
+
+</div>
+
+<footer>
+PIPE FITTER PRO | V2.0<br>
+FIELD + SOLIDWORKS EDITION
+</footer>
 
 </main>
 
 <script>
 
-function readNumber(id) {
-  const value = document.getElementById(id).value;
-  return value.trim() === "" ? NaN : Number(value);
+const steel = {
+  "1":[1.315,0.133],
+  "1.25":[1.660,0.140],
+  "1.5":[1.900,0.145],
+  "2":[2.375,0.154],
+  "2.5":[2.875,0.203],
+  "3":[3.500,0.216],
+  "4":[4.500,0.237],
+  "5":[5.563,0.258],
+  "6":[6.625,0.280],
+  "8":[8.625,0.322],
+  "10":[10.750,0.365],
+  "12":[12.750,0.406]
+};
+
+const pvc = {
+  "1":[1.315,0.133],
+  "1.25":[1.660,0.140],
+  "1.5":[1.900,0.145],
+  "2":[2.375,0.154],
+  "2.5":[2.875,0.203],
+  "3":[3.500,0.216],
+  "4":[4.500,0.237],
+  "5":[5.563,0.258],
+  "6":[6.625,0.280],
+  "8":[8.625,0.322],
+  "10":[10.750,0.365],
+  "12":[12.750,0.406]
+};
+
+const labels = {
+  "1":"1",
+  "1.25":"1-1/4",
+  "1.5":"1-1/2",
+  "2":"2",
+  "2.5":"2-1/2",
+  "3":"3",
+  "4":"4",
+  "5":"5",
+  "6":"6",
+  "8":"8",
+  "10":"10",
+  "12":"12"
+};
+
+document.querySelectorAll(".sizes").forEach(s=>{
+  Object.keys(steel)
+  .sort((a,b)=>Number(a)-Number(b))
+  .forEach(k=>{
+    let o=document.createElement("option");
+    o.value=k;
+    o.textContent=labels[k]+'"';
+    s.appendChild(o);
+  });
+  s.value="2";
+});
+
+function mode(name){
+  document.getElementById("field").hidden=
+    name!=="field";
+  document.getElementById("cad").hidden=
+    name!=="cad";
+
+  document.getElementById("fieldBtn")
+    .classList.toggle("active",name==="field");
+
+  document.getElementById("cadBtn")
+    .classList.toggle("active",name==="cad");
 }
 
-function valid(values) {
-  return values.every(v => Number.isFinite(v) && v >= 0);
+function value(id){
+  return document.getElementById(id).value;
 }
 
-function show(id, message) {
-  document.getElementById(id).innerHTML = message;
+function readNumber(id){
+  const v=value(id);
+  return v.trim()===""?NaN:Number(v);
 }
 
-function inches(n) {
-  return n.toFixed(3) + '"';
+function valid(values){
+  return values.every(v=>
+    Number.isFinite(v)&&v>=0);
 }
 
-function fraction(n) {
-  let total = Math.round(n * 16);
-  let whole = Math.floor(total / 16);
-  let numerator = total % 16;
-  let denominator = 16;
+function show(id,message){
+  document.getElementById(id).textContent=message;
+}
 
-  if (numerator === 0) return whole + '"';
+function inches(n){
+  return n.toFixed(3)+'"';
+}
 
-  while (numerator % 2 === 0) {
-    numerator /= 2;
-    denominator /= 2;
+function mm(n){
+  return (n*25.4).toFixed(2)+" mm";
+}
+
+function fraction(n){
+  let total=Math.round(n*16);
+  let whole=Math.floor(total/16);
+  let numerator=total%16;
+  let denominator=16;
+
+  if(numerator===0)return whole+'"';
+
+  while(numerator%2===0){
+    numerator/=2;
+    denominator/=2;
   }
 
-  return (whole ? whole + " " : "") +
-    numerator + "/" + denominator + '"';
+  return (whole?whole+" ":"")+
+    numerator+"/"+denominator+'"';
 }
 
-function cutLength() {
-  let cc = readNumber("cc");
-  let t1 = readNumber("t1");
-  let t2 = readNumber("t2");
-  let gap = readNumber("gap");
+function lengthResult(n){
+  return inches(n)+
+    "\nNearest 1/16: "+fraction(n)+
+    "\nMillimeters: "+mm(n);
+}
 
-  if (!valid([cc, t1, t2, gap])) {
-    show("cutResult", "Enter valid dimensions.");
+async function copyResult(id){
+  let content=document.getElementById(id)
+    .textContent;
+
+  if(!content){
+    alert("Calculate your dimensions first.");
     return;
   }
 
-  let cut = cc - t1 - t2 - gap;
+  try{
+    await navigator.clipboard.writeText(content);
+    alert("Results copied.");
+  }catch(e){
+    alert("Copy unavailable. Select the result manually.");
+  }
+}
 
-  if (cut <= 0) {
-    show("cutResult", "Invalid cut length. Check dimensions.");
+function cutLength(){
+  let cc=readNumber("cc");
+  let t1=readNumber("t1");
+  let t2=readNumber("t2");
+  let gap=readNumber("gap");
+
+  if(!valid([cc,t1,t2,gap])){
+    show("cutResult","Enter valid dimensions.");
     return;
   }
 
-  show("cutResult",
-    "Cut Length: " + inches(cut) +
-    "<br>Nearest 1/16: " + fraction(cut) +
-    "<br>Millimeters: " + (cut * 25.4).toFixed(2)
-  );
+  let cut=cc-t1-t2-gap;
+
+  if(cut<=0){
+    show("cutResult","Invalid cut length.");
+    return;
+  }
+
+  show("cutResult","Cut Length: "+lengthResult(cut));
 }
 
-function elbowTakeoff() {
-  let size = Number(document.getElementById("elbowSize").value);
-  let type = document.getElementById("elbowType").value;
-
-  let radius = type === "90SR" ? size : size * 1.5;
-  let angle = type === "45LR" ? 45 : 90;
-  let takeoff = radius * Math.tan(angle * Math.PI / 360);
+function elbowTakeoff(){
+  let size=Number(value("elbowSize"));
+  let type=value("elbowType");
+  let radius=type==="90SR"?size:size*1.5;
+  let angle=type==="45LR"?45:90;
+  let takeoff=radius*Math.tan(angle*Math.PI/360);
 
   show("elbowResult",
-    "Theoretical Takeoff: " + inches(takeoff) +
-    "<br>Nearest 1/16: " + fraction(takeoff) +
-    "<br>Bend Radius: " + inches(radius)
-  );
+    "Theoretical Takeoff: "+inches(takeoff)+
+    "\nNearest 1/16: "+fraction(takeoff)+
+    "\nBend Radius: "+inches(radius));
 }
 
-function rollingOffset() {
-  let rise = readNumber("rise");
-  let roll = readNumber("roll");
-  let angle = Number(document.getElementById("angle").value);
+function rollingOffset(){
+  let rise=readNumber("rise");
+  let roll=readNumber("roll");
+  let angle=Number(value("angle"));
 
-  if (!valid([rise, roll]) || (rise === 0 && roll === 0)) {
-    show("offsetResult", "Enter a valid rise and roll.");
+  if(!valid([rise,roll])||(rise===0&&roll===0)){
+    show("offsetResult","Enter valid rise and roll.");
     return;
   }
 
-  let radians = angle * Math.PI / 180;
-  let offset = Math.hypot(rise, roll);
-  let travel = offset / Math.sin(radians);
-  let advance = offset / Math.tan(radians);
-  let rotation = Math.atan2(roll, rise) * 180 / Math.PI;
+  let radians=angle*Math.PI/180;
+  let offset=Math.hypot(rise,roll);
+  let travel=offset/Math.sin(radians);
+  let advance=offset/Math.tan(radians);
+  let rotation=Math.atan2(roll,rise)*180/Math.PI;
 
   show("offsetResult",
-    "True Offset: " + inches(offset) +
-    "<br>Travel: " + inches(travel) +
-    "<br>Travel Fraction: " + fraction(travel) +
-    "<br>Advance: " + inches(advance) +
-    "<br>Rotation from Vertical: " +
-    rotation.toFixed(2) + "°"
-  );
+    "True Offset: "+inches(offset)+
+    "\nTravel: "+inches(travel)+
+    "\nTravel Fraction: "+fraction(travel)+
+    "\nAdvance: "+inches(advance)+
+    "\nRotation from Vertical: "+
+    rotation.toFixed(2)+"°");
 }
 
-function pipeDimensions() {
-  const pipes = {
-    "1":    [1.315, 0.133],
-    "1.25": [1.660, 0.140],
-    "1.5":  [1.900, 0.145],
-    "2":    [2.375, 0.154],
-    "2.5":  [2.875, 0.203],
-    "3":    [3.500, 0.216],
-    "4":    [4.500, 0.237],
-    "5":    [5.563, 0.258],
-    "6":    [6.625, 0.280],
-    "8":    [8.625, 0.322],
-    "10":   [10.750, 0.365],
-    "12":   [12.750, 0.406]
-  };
+function dimensionText(od,wall){
+  let id=od-2*wall;
 
-  let size = document.getElementById("pipeSize").value;
-  let [od, wall] = pipes[size];
-  let id = od - 2 * wall;
+  return "Outside Diameter: "+inches(od)+
+    "\nInside Diameter: "+inches(id)+
+    "\nWall Thickness: "+inches(wall)+
+    "\nOutside Radius: "+(od/2).toFixed(4)+'"'+
+    "\nInside Radius: "+(id/2).toFixed(4)+'"';
+}
 
-  show("pipeResult",
-    "Outside Diameter: " + inches(od) +
-    "<br>Inside Diameter: " + inches(id) +
-    "<br>Wall Thickness: " + inches(wall) +
-    "<br>Outside Radius: " + (od / 2).toFixed(4) + '"' +
-    "<br>Inside Radius: " + (id / 2).toFixed(4) + '"'
-  );
+function pipeDimensions(){
+  let [od,wall]=steel[value("pipeSize")];
+
+  show("pipeResult",dimensionText(od,wall));
+}
+
+function cadPipe(){
+  let material=value("material");
+  let size=value("cadSize");
+  let length=readNumber("cadLength");
+
+  if(!valid([length])||length<=0){
+    show("cadResult","Enter a valid pipe length.");
+    return;
+  }
+
+  let table=material==="pvc"?pvc:steel;
+  let [od,wall]=table[size];
+
+  show("cadResult",
+    labels[size]+'" SCH 40 '+material.toUpperCase()+
+    "\n"+dimensionText(od,wall)+
+    "\nExtruded Boss/Base: "+inches(length)+
+    "\nOD in mm: "+mm(od)+
+    "\nID in mm: "+mm(od-2*wall)+
+    "\nLength in mm: "+mm(length));
+}
+
+function sweepCalc(){
+  let material=value("sweepMaterial");
+  let size=value("sweepSize");
+  let angle=Number(value("sweepAngle"));
+  let type=value("radiusType");
+
+  let table=material==="pvc"?pvc:steel;
+  let [od,wall]=table[size];
+
+  let radius=type==="custom"?
+    readNumber("customRadius"):
+    Number(size)*Number(type);
+
+  if(!valid([radius])||radius<=od/2){
+    show("sweepResult",
+      "Radius must exceed the pipe outside radius.");
+    return;
+  }
+
+  let arc=radius*angle*Math.PI/180;
+
+  let takeoff=angle===180?
+    "Not applicable":
+    inches(radius*Math.tan(angle*Math.PI/360));
+
+  show("sweepResult",
+    labels[size]+'" '+angle+"° ELBOW"+
+    "\n"+dimensionText(od,wall)+
+    "\nSweep Path Radius: "+inches(radius)+
+    "\nArc Angle: "+angle+"°"+
+    "\nArc Length: "+inches(arc)+
+    "\nTheoretical Takeoff: "+takeoff+
+    "\nPath Radius in mm: "+mm(radius));
+}
+
+function socketCalc(){
+  let face=readNumber("socketFace");
+  let depth=readNumber("socketDepth");
+
+  if(!valid([face,depth])||depth>face){
+    show("socketResult",
+      "Check fitting dimensions.");
+    return;
+  }
+
+  show("socketResult",
+    value("socketType")+
+    "\nEffective Takeoff: "+
+    lengthResult(face-depth));
+}
+
+function teeCalc(){
+  let cc=readNumber("teeCC");
+  let t1=readNumber("teeTakeoff");
+  let t2=readNumber("teeEnd");
+  let gap=readNumber("teeGap");
+
+  if(!valid([cc,t1,t2,gap])){
+    show("teeResult","Enter valid dimensions.");
+    return;
+  }
+
+  let cut=cc-t1-t2-gap;
+
+  if(cut<=0){
+    show("teeResult","Invalid cut length.");
+    return;
+  }
+
+  show("teeResult",
+    "Extruded Boss/Base: "+lengthResult(cut));
+}
+
+function convertUnits(){
+  let n=readNumber("convertValue");
+
+  if(!valid([n])){
+    show("convertResult","Enter a valid measurement.");
+    return;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#10151c">
+<title>Pipe Fitter Pro V2.0</title>
+
+<style>
+* {box-sizing:border-box}
+body {
+  font-family:Arial,sans-serif;
+  background:#10151c;
+  color:white;
+  margin:0;
+  padding:18px;
+}
+main {max-width:650px;margin:auto}
+h1 {color:#38bdf8;margin-bottom:5px}
+h2 {font-size:20px}
+.subtitle {color:#aab5c5}
+section {
+  background:#1c2532;
+  padding:20px;
+  border-radius:12px;
+  margin:20px 0;
+}
+label {display:block;margin-top:14px}
+input,select {
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #475569;
+  border-radius:7px;
+  background:#10151c;
+  color:white;
+  font-size:16px;
+}
+button {
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  background:#38bdf8;
+  color:#10151c;
+  font-size:16px;
+  font-weight:bold;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.copy {
+  background:#334155;
+  color:white;
+}
+.result {
+  color:#4ade80;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:18px;
+  line-height:1.7;
+  white-space:pre-line;
+}
+small {
+  display:block;
+  color:#aab5c5;
+  line-height:1.5;
+  margin-top:12px;
+}
+footer {
+  text-align:center;
+  color:#94a3b8;
+  padding:20px;
+}
+nav {
+  display:flex;
+  gap:10px;
+}
+nav button {flex:1}
+.active {background:#4ade80}
+[hidden] {display:none!important}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>PIPE FITTER PRO</h1>
+<p class="subtitle">
+Version 2.0 | Fabrication & 3D Piping
+</p>
+
+<nav>
+<button id="fieldBtn" class="active"
+onclick="mode('field')">FIELD MODE</button>
+<button id="cadBtn"
+onclick="mode('cad')">SOLIDWORKS MODE</button>
+</nav>
+
+<div id="field">
+
+<section>
+<h2>Center-to-Center Cut Length</h2>
+
+<label>Center-to-center distance (in)</label>
+<input id="cc" type="number" min="0"
+step="any" placeholder="18">
+
+<label>First fitting effective takeoff (in)</label>
+<input id="t1" type="number" min="0"
+step="any" placeholder="2.5">
+
+<label>Second fitting effective takeoff (in)</label>
+<input id="t2" type="number" min="0"
+step="any" placeholder="2.5">
+
+<label>Total weld gap allowance (in)</label>
+<input id="gap" type="number" min="0"
+step="any" value="0">
+
+<button onclick="cutLength()">
+Calculate Cut Length
+</button>
+
+<div class="result" id="cutResult"></div>
+
+<button class="copy"
+onclick="copyResult('cutResult')">
+Copy Results
+</button>
+
+<small>
+Use effective center-to-pipe-end takeoffs.
+Account for socket insertion or thread engagement.
+Do not subtract weld gaps twice.
+</small>
+</section>
+
+<section>
+<h2>Elbow Takeoff Calculator</h2>
+
+<label>Nominal pipe size</label>
+<select id="elbowSize" class="sizes"></select>
+
+<label>Elbow type</label>
+<select id="elbowType">
+<option value="90LR">90° Long Radius</option>
+<option value="90SR">90° Short Radius</option>
+<option value="45LR">45° Long Radius</option>
+</select>
+
+<button onclick="elbowTakeoff()">
+Calculate Takeoff
+</button>
+
+<div class="result" id="elbowResult"></div>
+
+<small>
+Theoretical geometry only.
+Verify actual fitting dimensions before fabrication.
+Not a PVC socket fitting catalog.
+</small>
+</section>
+
+<section>
+<h2>Rolling Offset Calculator</h2>
+
+<label>Vertical rise (in)</label>
+<input id="rise" type="number"
+min="0" step="any" placeholder="12">
+
+<label>Horizontal roll (in)</label>
+<input id="roll" type="number"
+min="0" step="any" placeholder="12">
+
+<label>Elbow angle</label>
+<select id="angle">
+<option value="45">45°</option>
+<option value="30">30°</option>
+<option value="22.5">22.5°</option>
+<option value="60">60°</option>
+</select>
+
+<button onclick="rollingOffset()">
+Calculate Offset
+</button>
+
+<div class="result" id="offsetResult"></div>
+
+<small>
+Travel is center-to-center.
+Subtract effective takeoffs and applicable gaps
+to determine actual pipe cut length.
+</small>
+</section>
+
+<section>
+<h2>Schedule 40 Steel Pipe Reference</h2>
+
+<label>Nominal pipe size</label>
+<select id="pipeSize" class="sizes"></select>
+
+<button onclick="pipeDimensions()">
+Show Pipe Dimensions
+</button>
+
+<div class="result" id="pipeResult"></div>
+
+<button class="copy"
+onclick="copyResult('pipeResult')">
+Copy Dimensions
+</button>
+</section>
+
+</div>
+
+<div id="cad" hidden>
+
+<section>
+<h2>Pipe Modeling Dimensions</h2>
+
+<label>Pipe material</label>
+<select id="material">
+<option value="steel">Schedule 40 Steel</option>
+<option value="pvc">Schedule 40 PVC</option>
+</select>
+
+<label>Nominal pipe size</label>
+<select id="cadSize" class="sizes"></select>
+
+<label>Pipe extrusion length (in)</label>
+<input id="cadLength" type="number"
+min="0" step="any" value="12">
+
+<button onclick="cadPipe()">
+Generate SOLIDWORKS Dimensions
+</button>
+
+<div class="result" id="cadResult"></div>
+
+<button class="copy"
+onclick="copyResult('cadResult')">
+Copy SOLIDWORKS Dimensions
+</button>
+
+<small>
+SOLIDWORKS: Set units to IPS.
+Sketch two concentric circles using OD and ID.
+Use Extruded Boss/Base with the calculated length.
+PVC dimensions use nominal OD and minimum wall;
+actual bore may vary.
+</small>
+</section>
+
+<section>
+<h2>Elbow Sweep Modeling</h2>
+
+<label>Material</label>
+<select id="sweepMaterial">
+<option value="steel">Schedule 40 Steel</option>
+<option value="pvc">Schedule 40 PVC</option>
+</select>
+
+<label>Nominal pipe size</label>
+<select id="sweepSize" class="sizes"></select>
+
+<label>Elbow angle</label>
+<select id="sweepAngle">
+<option value="90">90°</option>
+<option value="45">45°</option>
+<option value="22.5">22.5°</option>
+<option value="180">180°</option>
+</select>
+
+<label>Centerline bend radius type</label>
+<select id="radiusType">
+<option value="1.5">Long Radius (1.5 × NPS)</option>
+<option value="1">Short Radius (1 × NPS)</option>
+<option value="custom">Custom Radius</option>
+</select>
+
+<label>Custom centerline radius (in)</label>
+<input id="customRadius" type="number"
+min="0" step="any" placeholder="Optional">
+
+<button onclick="sweepCalc()">
+Generate Sweep Dimensions
+</button>
+
+<div class="result" id="sweepResult"></div>
+
+<button class="copy"
+onclick="copyResult('sweepResult')">
+Copy Sweep Dimensions
+</button>
+
+<small>
+Use the calculated centerline radius for your
+sweep path. Sketch the profile perpendicular
+to the start of the arc.
+These are simplified swept-pipe models,
+not certified commercial fitting models.
+</small>
+</section>
+
+<section>
+<h2>Socket Fitting Takeoff Calculator</h2>
+
+<label>Fitting type</label>
+<select id="socketType">
+<option>90° Elbow</option>
+<option>45° Elbow</option>
+<option>Tee - Run</option>
+<option>Tee - Branch</option>
+</select>
+
+<label>Center-to-socket-face distance (in)</label>
+<input id="socketFace" type="number"
+min="0" step="any" placeholder="3">
+
+<label>Actual pipe insertion depth (in)</label>
+<input id="socketDepth" type="number"
+min="0" step="any" placeholder="1">
+
+<button onclick="socketCalc()">
+Calculate Effective Takeoff
+</button>
+
+<div class="result" id="socketResult"></div>
+
+<button class="copy"
+onclick="copyResult('socketResult')">
+Copy Takeoff
+</button>
+
+<small>
+Enter measured or manufacturer-specified
+dimensions for the exact fitting.
+Effective takeoff equals center-to-face
+minus insertion depth.
+</small>
+</section>
+
+<section>
+<h2>Tee & Branch Cut Length</h2>
+
+<label>Center-to-center distance (in)</label>
+<input id="teeCC" type="number"
+min="0" step="any" placeholder="18">
+
+<label>Tee effective run or branch takeoff (in)</label>
+<input id="teeTakeoff" type="number"
+min="0" step="any" placeholder="2.5">
+
+<label>Opposite fitting effective takeoff (in)</label>
+<input id="teeEnd" type="number"
+min="0" step="any" placeholder="2.5">
+
+<label>Total additional gap (in)</label>
+<input id="teeGap" type="number"
+min="0" step="any" value="0">
+
+<button onclick="teeCalc()">
+Calculate Pipe Extrusion Length
+</button>
+
+<div class="result" id="teeResult"></div>
+
+<button class="copy"
+onclick="copyResult('teeResult')">
+Copy Extrusion Length
+</button>
+</section>
+
+<section>
+<h2>Unit Converter</h2>
+
+<label>Measurement</label>
+<input id="convertValue" type="number"
+step="any" min="0" placeholder="12">
+
+<label>Conversion</label>
+<select id="convertType">
+<option value="in">Inches to Millimeters</option>
+<option value="mm">Millimeters to Inches</option>
+</select>
+
+<button onclick="convertUnits()">
+Convert Measurement
+</button>
+
+<div class="result" id="convertResult"></div>
+
+<button class="copy"
+onclick="copyResult('convertResult')">
+Copy Measurement
+</button>
+</section>
+
+</div>
+
+<footer>
+PIPE FITTER PRO | V2.0<br>
+FIELD + SOLIDWORKS EDITION
+</footer>
+
+</main>
+
+<script>
+
+const steel = {
+  "1":[1.315,0.133],
+  "1.25":[1.660,0.140],
+  "1.5":[1.900,0.145],
+  "2":[2.375,0.154],
+  "2.5":[2.875,0.203],
+  "3":[3.500,0.216],
+  "4":[4.500,0.237],
+  "5":[5.563,0.258],
+  "6":[6.625,0.280],
+  "8":[8.625,0.322],
+  "10":[10.750,0.365],
+  "12":[12.750,0.406]
+};
+
+const pvc = {
+  "1":[1.315,0.133],
+  "1.25":[1.660,0.140],
+  "1.5":[1.900,0.145],
+  "2":[2.375,0.154],
+  "2.5":[2.875,0.203],
+  "3":[3.500,0.216],
+  "4":[4.500,0.237],
+  "5":[5.563,0.258],
+  "6":[6.625,0.280],
+  "8":[8.625,0.322],
+  "10":[10.750,0.365],
+  "12":[12.750,0.406]
+};
+
+const labels = {
+  "1":"1",
+  "1.25":"1-1/4",
+  "1.5":"1-1/2",
+  "2":"2",
+  "2.5":"2-1/2",
+  "3":"3",
+  "4":"4",
+  "5":"5",
+  "6":"6",
+  "8":"8",
+  "10":"10",
+  "12":"12"
+};
+
+document.querySelectorAll(".sizes").forEach(s=>{
+  Object.keys(steel)
+  .sort((a,b)=>Number(a)-Number(b))
+  .forEach(k=>{
+    let o=document.createElement("option");
+    o.value=k;
+    o.textContent=labels[k]+'"';
+    s.appendChild(o);
+  });
+  s.value="2";
+});
+
+function mode(name){
+  document.getElementById("field").hidden=
+    name!=="field";
+  document.getElementById("cad").hidden=
+    name!=="cad";
+
+  document.getElementById("fieldBtn")
+    .classList.toggle("active",name==="field");
+
+  document.getElementById("cadBtn")
+    .classList.toggle("active",name==="cad");
+}
+
+function value(id){
+  return document.getElementById(id).value;
+}
+
+function readNumber(id){
+  const v=value(id);
+  return v.trim()===""?NaN:Number(v);
+}
+
+function valid(values){
+  return values.every(v=>
+    Number.isFinite(v)&&v>=0);
+}
+
+function show(id,message){
+  document.getElementById(id).textContent=message;
+}
+
+function inches(n){
+  return n.toFixed(3)+'"';
+}
+
+function mm(n){
+  return (n*25.4).toFixed(2)+" mm";
+}
+
+function fraction(n){
+  let total=Math.round(n*16);
+  let whole=Math.floor(total/16);
+  let numerator=total%16;
+  let denominator=16;
+
+  if(numerator===0)return whole+'"';
+
+  while(numerator%2===0){
+    numerator/=2;
+    denominator/=2;
+  }
+
+  return (whole?whole+" ":"")+
+    numerator+"/"+denominator+'"';
+}
+
+function lengthResult(n){
+  return inches(n)+
+    "\nNearest 1/16: "+fraction(n)+
+    "\nMillimeters: "+mm(n);
+}
+
+async function copyResult(id){
+  let content=document.getElementById(id)
+    .textContent;
+
+  if(!content){
+    alert("Calculate your dimensions first.");
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(content);
+    alert("Results copied.");
+  }catch(e){
+    alert("Copy unavailable. Select the result manually.");
+  }
+}
+
+function cutLength(){
+  let cc=readNumber("cc");
+  let t1=readNumber("t1");
+  let t2=readNumber("t2");
+  let gap=readNumber("gap");
+
+  if(!valid([cc,t1,t2,gap])){
+    show("cutResult","Enter valid dimensions.");
+    return;
+  }
+
+  let cut=cc-t1-t2-gap;
+
+  if(cut<=0){
+    show("cutResult","Invalid cut length.");
+    return;
+  }
+
+  show("cutResult","Cut Length: "+lengthResult(cut));
+}
+
+function elbowTakeoff(){
+  let size=Number(value("elbowSize"));
+  let type=value("elbowType");
+  let radius=type==="90SR"?size:size*1.5;
+  let angle=type==="45LR"?45:90;
+  let takeoff=radius*Math.tan(angle*Math.PI/360);
+
+  show("elbowResult",
+    "Theoretical Takeoff: "+inches(takeoff)+
+    "\nNearest 1/16: "+fraction(takeoff)+
+    "\nBend Radius: "+inches(radius));
+}
+
+function rollingOffset(){
+  let rise=readNumber("rise");
+  let roll=readNumber("roll");
+  let angle=Number(value("angle"));
+
+  if(!valid([rise,roll])||(rise===0&&roll===0)){
+    show("offsetResult","Enter valid rise and roll.");
+    return;
+  }
+
+  let radians=angle*Math.PI/180;
+  let offset=Math.hypot(rise,roll);
+  let travel=offset/Math.sin(radians);
+  let advance=offset/Math.tan(radians);
+  let rotation=Math.atan2(roll,rise)*180/Math.PI;
+
+  show("offsetResult",
+    "True Offset: "+inches(offset)+
+    "\nTravel: "+inches(travel)+
+    "\nTravel Fraction: "+fraction(travel)+
+    "\nAdvance: "+inches(advance)+
+    "\nRotation from Vertical: "+
+    rotation.toFixed(2)+"°");
+}
+
+function dimensionText(od,wall){
+  let id=od-2*wall;
+
+  return "Outside Diameter: "+inches(od)+
+    "\nInside Diameter: "+inches(id)+
+    "\nWall Thickness: "+inches(wall)+
+    "\nOutside Radius: "+(od/2).toFixed(4)+'"'+
+    "\nInside Radius: "+(id/2).toFixed(4)+'"';
+}
+
+function pipeDimensions(){
+  let [od,wall]=steel[value("pipeSize")];
+
+  show("pipeResult",dimensionText(od,wall));
+}
+
+function cadPipe(){
+  let material=value("material");
+  let size=value("cadSize");
+  let length=readNumber("cadLength");
+
+  if(!valid([length])||length<=0){
+    show("cadResult","Enter a valid pipe length.");
+    return;
+  }
+
+  let table=material==="pvc"?pvc:steel;
+  let [od,wall]=table[size];
+
+  show("cadResult",
+    labels[size]+'" SCH 40 '+material.toUpperCase()+
+    "\n"+dimensionText(od,wall)+
+    "\nExtruded Boss/Base: "+inches(length)+
+    "\nOD in mm: "+mm(od)+
+    "\nID in mm: "+mm(od-2*wall)+
+    "\nLength in mm: "+mm(length));
+}
+
+function sweepCalc(){
+  let material=value("sweepMaterial");
+  let size=value("sweepSize");
+  let angle=Number(value("sweepAngle"));
+  let type=value("radiusType");
+
+  let table=material==="pvc"?pvc:steel;
+  let [od,wall]=table[size];
+
+  let radius=type==="custom"?
+    readNumber("customRadius"):
+    Number(size)*Number(type);
+
+  if(!valid([radius])||radius<=od/2){
+    show("sweepResult",
+      "Radius must exceed the pipe outside radius.");
+    return;
+  }
+
+  let arc=radius*angle*Math.PI/180;
+
+  let takeoff=angle===180?
+    "Not applicable":
+    inches(radius*Math.tan(angle*Math.PI/360));
+
+  show("sweepResult",
+    labels[size]+'" '+angle+"° ELBOW"+
+    "\n"+dimensionText(od,wall)+
+    "\nSweep Path Radius: "+inches(radius)+
+    "\nArc Angle: "+angle+"°"+
+    "\nArc Length: "+inches(arc)+
+    "\nTheoretical Takeoff: "+takeoff+
+    "\nPath Radius in mm: "+mm(radius));
+}
+
+function socketCalc(){
+  let face=readNumber("socketFace");
+  let depth=readNumber("socketDepth");
+
+  if(!valid([face,depth])||depth>face){
+    show("socketResult",
+      "Check fitting dimensions.");
+    return;
+  }
+
+  show("socketResult",
+    value("socketType")+
+    "\nEffective Takeoff: "+
+    lengthResult(face-depth));
+}
+
+function teeCalc(){
+  let cc=readNumber("teeCC");
+  let t1=readNumber("teeTakeoff");
+  let t2=readNumber("teeEnd");
+  let gap=readNumber("teeGap");
+
+  if(!valid([cc,t1,t2,gap])){
+    show("teeResult","Enter valid dimensions.");
+    return;
+  }
+
+  let cut=cc-t1-t2-gap;
+
+  if(cut<=0){
+    show("teeResult","Invalid cut length.");
+    return;
+  }
+
+  show("teeResult",
+    "Extruded Boss/Base: "+lengthResult(cut));
+}
+
+function convertUnits(){
+  let n=readNumber("convertValue");
+
+  if(!valid([n])){
+    show("convertResult","Enter a valid measurement.");
+    return;
+  }
+
+  if(value("convertType")==="in"){
+    show("convertResult",mm(n));
+  }else{
+    show("convertResult",
+      inches(n/25.4)+
+      "\nNearest 1/16: "+fraction(n/25.4));
+  }
+}
+
+</script>
+</body>
+</html>
+
+  }
+
+  if(value("convertType")==="in"){
+    show("convertResult",mm(n));
+  }else{
+    show("convertResult",
+      inches(n/25.4)+
+      "\nNearest 1/16: "+fraction(n/25.4));
+  }
 }
 
 </script>
